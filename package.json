@@ -10,7 +10,7 @@
     "start:prod": "node dist/index.js"
   },
   "dependencies": {
-    "@bloume/chat": "^4.1.0",
+    "@bloume/chat": "^4.3.0",
     "dotenv": "^17.3.1"
   },
   "devDependencies": {
