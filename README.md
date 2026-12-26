@@ -44,8 +44,16 @@ bloumechatbotexemple/
 ├── util/
 │   ├── logger.ts         ← Logger coloré avec timestamps
 │   ├── cooldown.ts       ← CooldownManager (par commande + par utilisateur)
-│   └── settings.ts       ← SettingsManager (JSON par serveur, persistant)
+│   ├── settings.ts       ← SettingsManager (JSON par serveur, persistant)
+│   └── slash.ts          ← Charge et déclare les commandes « / »
+├── slash/                ← Commandes « / », boutons, menus et formulaires
+│   ├── help.ts           ← Réponse visible seulement par la personne
+│   ├── ping.ts           ← « Réfléchit… », puis la réponse
+│   ├── ban.ts            ← Options, permission requise, confirmation par boutons
+│   ├── poll.ts           ← Sondage avec des boutons
+│   └── feedback.ts       ← Menu puis formulaire
 ├── events/
+│   ├── interactionCreate.ts ← Aiguille commandes, clics et formulaires
 │   ├── ready.ts          ← Connexion confirmée, présence initiale
 │   ├── messageCreate.ts  ← Dispatcher de commandes (alias, cooldowns, guildOnly)
 │   ├── automod.ts        ← Automodération (mots interdits, liens, caps)
@@ -101,6 +109,36 @@ export default command;
 ```
 
 La commande est **automatiquement chargée** au démarrage — aucun import manuel requis.
+
+---
+
+## ⚡ Ajouter une commande « / »
+
+Créez un fichier dans `slash/` : la commande apparaît dans le chat dès que le bot redémarre.
+
+```typescript
+// slash/bonjour.ts
+import { ActionRowBuilder, ButtonBuilder } from "@bloume/chat";
+import type { SlashCommand } from "../types";
+
+const command: SlashCommand = {
+    data: { name: "bonjour", description: "Dit bonjour" },
+    async execute(i) {
+        await i.reply({
+            content: `Bonjour ${i.user.username} !`,
+            components: [new ActionRowBuilder(new ButtonBuilder({ customId: "bonjour:merci", label: "Merci", style: "success" }))],
+        });
+    },
+    // Le customId commence par le nom de la commande.
+    async onComponent(i) {
+        await i.reply({ content: "Avec plaisir !", ephemeral: true });
+    },
+};
+
+export default command;
+```
+
+> Le bot a 3 secondes pour donner sa première réponse. S'il lui faut plus de temps : `await i.deferReply()`, puis `await i.editReply("…")`.
 
 ---
 
