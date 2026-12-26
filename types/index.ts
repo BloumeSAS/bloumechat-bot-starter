@@ -1,4 +1,4 @@
-import type { BloumeChat, Message } from "@bloume/chat";
+import type { ButtonInteraction, BloumeChat, CommandInteraction, Message, ModalInteraction, SelectInteraction, SlashCommandData } from "@bloume/chat";
 
 /**
  * Context passed to every command's execute function.
@@ -34,6 +34,17 @@ export interface Command {
     guildOnly?: boolean;
     /** Main handler */
     execute(ctx: CommandContext): Promise<void> | void;
+}
+
+/**
+ * A "/" command, with the buttons, menus and forms it opens
+ * (their `customId` starts with the name of the command: "poll:2").
+ */
+export interface SlashCommand {
+    data: SlashCommandData;
+    execute(interaction: CommandInteraction): Promise<void>;
+    onComponent?(interaction: ButtonInteraction | SelectInteraction): Promise<void>;
+    onModal?(interaction: ModalInteraction): Promise<void>;
 }
 
 /**
