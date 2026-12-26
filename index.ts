@@ -5,6 +5,7 @@ import { BloumeChat } from "@bloume/chat";
 import type { Command, BotConfig } from "./types";
 import { CooldownManager } from "./util/cooldown";
 import { logger } from "./util/logger";
+import { loadSlashCommands } from "./util/slash";
 
 // ── Configuration ──────────────────────────────────────────────────────────────
 export const config: BotConfig = {
@@ -102,6 +103,7 @@ client.on("disconnect", (reason: string) => logger.warn(`Disconnected: ${reason}
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 logger.info("Starting BloumeChat Bot…");
 loadCommands();
+loadSlashCommands(client);
 loadEvents();
 
 client.login(config.token).catch((err) => {
