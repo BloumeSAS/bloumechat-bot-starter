@@ -32,14 +32,8 @@ const command: Command = {
         const reason = args.slice(1).join(" ") || "Aucune raison fournie";
 
         try {
-            const socket = client.getSocket();
-            if (!socket) throw new Error("Not connected");
-
-            socket.emit("server:ban", {
-                serverPublicId: message.serverId,
-                userPublicId: userId,
-                reason,
-            });
+            const member = await client.members.fetch(message.serverId, userId);
+            await member.ban({ reason });
 
             await message.reply(`✅ <@${userId}> a été banni. Raison : **${reason}**`);
         } catch {
